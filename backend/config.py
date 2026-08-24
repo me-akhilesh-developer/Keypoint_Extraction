@@ -1,3 +1,4 @@
+import os
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
@@ -10,3 +11,9 @@ class Settings(BaseSettings):
         env_file = ".env"
 
 settings = Settings()
+
+# Adjust paths for read-only serverless environment (Vercel)
+if os.environ.get("VERCEL") or os.environ.get("NOW_BUILDER"):
+    settings.DATABASE_URL = "sqlite:////tmp/docinsight.db"
+    settings.UPLOAD_DIR = "/tmp/uploads"
+

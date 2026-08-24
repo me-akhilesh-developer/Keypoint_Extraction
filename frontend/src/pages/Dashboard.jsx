@@ -4,6 +4,8 @@ import { Upload, FileText, Search, Clock, Plus, Loader2, AlertCircle } from 'luc
 import { motion } from 'framer-motion';
 import { useDropzone } from 'react-dropzone';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -14,7 +16,7 @@ const Dashboard = () => {
 
   const fetchDocuments = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/documents');
+      const res = await axios.get(`${API_URL}/documents`);
       setDocuments(res.data);
     } catch (err) {
       console.error("Error fetching documents:", err);
@@ -36,7 +38,7 @@ const Dashboard = () => {
 
     setUploading(true);
     try {
-      const res = await axios.post('http://localhost:8000/upload', formData, {
+      const res = await axios.post(`${API_URL}/upload`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       });
       setDocuments(prev => [res.data, ...prev]);

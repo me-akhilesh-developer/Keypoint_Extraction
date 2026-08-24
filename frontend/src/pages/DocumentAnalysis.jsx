@@ -6,6 +6,8 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import ReactFlow, { Background, Controls } from 'reactflow';
 import 'reactflow/dist/style.css';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 
 const DocumentAnalysis = () => {
   const { docId } = useParams();
@@ -21,11 +23,11 @@ const DocumentAnalysis = () => {
       setLoading(true);
       try {
         if (docId === 'new') {
-          const res = await axios.get('http://localhost:8000/documents');
+          const res = await axios.get(`${API_URL}/documents`);
           setAllDocs(res.data);
           setDoc(null);
         } else {
-          const res = await axios.get(`http://localhost:8000/documents/${docId}`);
+          const res = await axios.get(`${API_URL}/documents/${docId}`);
           setDoc(res.data);
           setAllDocs([]);
         }
@@ -43,7 +45,7 @@ const DocumentAnalysis = () => {
     if (!window.confirm('Delete this document? This action cannot be undone.')) return;
     setDeletingId(id);
     try {
-      await axios.post(`http://localhost:8000/documents/${id}/delete`);
+      await axios.post(`${API_URL}/documents/${id}/delete`);
       setAllDocs(prev => prev.filter(d => d.id !== id));
     } catch (err) {
       console.error('Delete failed:', err);

@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { Clock, Filter, Search, FileText, Download, MoreHorizontal, Trash2, XCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
+import { API_URL } from '../config';
 import { useNavigate } from 'react-router-dom';
+
 
 const History = () => {
   const [documents, setDocuments] = useState([]);
@@ -16,7 +18,7 @@ const History = () => {
 
   const fetchDocuments = async () => {
     try {
-      const response = await axios.get('http://localhost:8000/documents');
+      const response = await axios.get(`${API_URL}/documents`);
       setDocuments(response.data);
     } catch (error) {
       console.error('Error fetching documents:', error);
@@ -29,7 +31,7 @@ const History = () => {
     e.stopPropagation();
     if (!window.confirm('Delete this document from history? This cannot be undone.')) return;
     try {
-      await axios.delete(`http://localhost:8000/documents/${id}/delete`);
+      await axios.delete(`${API_URL}/documents/${id}/delete`);
       setDocuments(prev => prev.filter(d => d.id !== id));
     } catch (error) {
       console.error('Error deleting document:', error);
@@ -40,7 +42,7 @@ const History = () => {
   const handleClearAll = async () => {
     if (!window.confirm('⚠️ CRITICAL: Clear all document history? This action is permanent and cannot be reversed.')) return;
     try {
-      await axios.delete('http://localhost:8000/documents/clear');
+      await axios.delete(`${API_URL}/documents/clear`);
       setDocuments([]);
       alert('All history cleared successfully.');
     } catch (error) {

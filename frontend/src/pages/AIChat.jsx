@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Send, User, Bot, Paperclip, MoreVertical, Loader2, FileText, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 
 const AIChat = () => {
   const { docId } = useParams();
@@ -20,7 +22,7 @@ const AIChat = () => {
       setLoading(true);
       if (docId !== 'new') {
         try {
-          const res = await axios.get(`http://localhost:8000/documents/${docId}`);
+          const res = await axios.get(`${API_URL}/documents/${docId}`);
           setDoc(res.data);
           setMessages([
             {
@@ -34,7 +36,7 @@ const AIChat = () => {
         }
       } else {
         try {
-          const res = await axios.get('http://localhost:8000/documents');
+          const res = await axios.get(`${API_URL}/documents`);
           setAllDocs(res.data);
           setDoc(null);
           setMessages([]);
@@ -60,7 +62,7 @@ const AIChat = () => {
     setIsTyping(true);
 
     try {
-      const res = await axios.post('http://localhost:8000/chat', {
+      const res = await axios.post(`${API_URL}/chat`, {
         doc_id: doc.id,
         query: input
       });
